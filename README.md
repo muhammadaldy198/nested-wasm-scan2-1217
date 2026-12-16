@@ -4,17 +4,15 @@
 
 Bounty: https://make.fun/bounty/u-bryanphan-fastest-nested-json-flattener-to-dotted-edb791ce
 
-# Nested WASM Scan 2
+# Nested Source Scan
 
-A WebAssembly byte scanner (C source in `flat.c`, compiled module
-embedded base64 in `main.cjs`) that flattens a JSON array of
-objects to dotted CSV in one linear pass. Dotted columns are
-interned by an incremental path hash that is never rehashed,
-plain-ASCII keys and strings take a copy fast path, each cell is
-rendered once into an arena with CSV-quote need tracked during
-the render, columns sort by UTF-16 code units, and cells are
-stamped with memcpy into an exactly-sized comma-prefilled output
-buffer. No object graph is built.
+A pure-source linear scanner in `main.ts` (no WASM, no embedded
+blob) that flattens a JSON array of objects to dotted CSV in one
+pass. Dotted paths are interned by (parent path, key) so leaves
+reuse column ids without rehashing full paths, plain strings are
+sliced without decoding, array cells compact through stringify,
+columns sort by UTF-16 code units, and cells stamp into
+sorted-column rows. No object graph is built for the rows.
 
 Run: `node main.ts` reads `/input/<id>.in`, writes
 `/output/<id>.out`. Test: `python3 -m unittest`.
